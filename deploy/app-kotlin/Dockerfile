@@ -15,7 +15,7 @@ USER 2000
 ARG BUILDER_APP_DIR=/app
 ARG APP_HOME=/app
 WORKDIR $APP_HOME
-COPY --from=builder $BUILDER_APP_DIR/build/libs/*.jar ./app.jar
+COPY --from=builder $BUILDER_APP_DIR/hangman/build/libs/*.jar ./app.jar
 ENV LOG_DIR=/var/tmp/app-logs
 RUN mkdir -p "$LOG_DIR"
 ENTRYPOINT ["java", "-jar", "app.jar"]
