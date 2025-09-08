@@ -1,4 +1,4 @@
-image: gradle:8.7-jdk24
+image: gradle:8.7-jdk21
 variables:
   GRADLE_OPTS: "--no-daemon"
 
