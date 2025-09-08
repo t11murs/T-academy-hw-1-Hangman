@@ -6,7 +6,7 @@ FROM gradle:8.7-jdk21 AS builder
 ARG SRC_DIR=.
 WORKDIR /app
 COPY $SRC_DIR/build.gradle.kts $SRC_DIR/settings.gradle.kts ./
-COPY $SRC_DIR/src ./src
+COPY $SRC_DIR/hangman/src ./src
 RUN gradle build --no-daemon
 
 # Stage 2: запуск
