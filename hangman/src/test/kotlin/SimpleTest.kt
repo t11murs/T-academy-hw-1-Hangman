@@ -6,7 +6,7 @@ class SimpleTest {
 
     @Test
     fun simpleAdditionTest() {
-        val result = 2+1
+        val result = 2+2
         assertEquals(4, result, "2+2 должно бфыть 4")
     }
 
