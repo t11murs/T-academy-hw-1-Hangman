@@ -1,0 +1,24 @@
+image: gradle:8.7-jdk24
+variables:
+  GRADLE_OPTS: "--no-daemon"
+
+acceptance_test_kotlin:
+  extends: .acceptance_test
+  variables:
+    DOCKERFILE: deploy/app-kotlin/Dockerfile
+
+build_kotlin:
+  stage: build
+  script:
+    - gradle --no-daemon build
+  only:
+    - merge_requests
+    - master
+
+lint_kotlin:
+  stage: validate
+  script:
+    - echo "Validate stage example (can be extended with detekt, ktlint, etc.)"
+  only:
+    - merge_requests
+    - master
