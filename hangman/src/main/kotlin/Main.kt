@@ -1,39 +1,44 @@
 package academy
 
+import kotlin.system.exitProcess
+
 fun main(args: Array<String>) {
-    when {
-        args.size == 2 -> nonInteractiveMode(args[0], args[1])
-        args.isEmpty() -> interactiveMode()
-        else -> println("Use:")
-            .also { println("  No Arguments - Interactive") }
-            .also { println("  Two arguments - non-interactive mode") }
-    }
-}
-
-fun nonInteractiveMode(hidden: String, guess: String) {
-    val result = buildString {
-        for (i in hidden.indices) {
-            if (i < guess.length && guess[i] == hidden[i]) {
-                append(hidden[i])
-            } else {
-                append('*')
-            }
-        }
-        // Если угаданное слово короче
-        for (i in guess.length until hidden.length) {
-            append('*')
-        }
+    if (args.size != 2) {
+        println("Unknown word")
+        exitProcess(1)
     }
 
-    println("$result;$guess")
-}
+    val (targetWord, userInput) = args
 
-fun interactiveMode() {
-    print("Enter a cryptic wordвыаыва: ")
-    val hidden = readlnOrNull()?.trim() ?: return
+    val normalizedTarget = targetWord.trim().lowercase()
+    val normalizedInput = userInput.trim().lowercase()
 
-    print("Enter your guess: ")
-    val guess = readlnOrNull()?.trim() ?: return
+    if (normalizedTarget == normalizedInput) {
+        println("$normalizedInput;POS")
+        exitProcess(0)
+    }
 
-    nonInteractiveMode(hidden, guess)
+    val result = StringBuilder()
+    var matchFound = false
+
+    for (i in normalizedInput.indices) {
+        val inputChar = normalizedInput[i]
+        if (i < normalizedTarget.length && inputChar == normalizedTarget[i]) {
+            result.append(inputChar)
+            matchFound = true
+        } else if (inputChar in normalizedTarget) {
+            result.append('*')
+            matchFound = true
+        } else {
+            result.append('*')
+        }
+    }
+
+    if (matchFound) {
+        println("${result};NEG")
+    } else {
+        println("Unknown word")
+    }
+
+    exitProcess(0)
 }
