@@ -2,7 +2,7 @@
 ARG RUNTIME_IMAGE=eclipse-temurin:17-jdk-alpine
 
 # Stage 1: сборка
-FROM $CI_IMAGE AS builder
+FROM gradle:8.7-jdk21 AS builder
 ARG SRC_DIR=./hangman
 WORKDIR /app
 COPY $SRC_DIR/build.gradle.kts $SRC_DIR/settings.gradle.kts ./
