@@ -1,21 +1,37 @@
-# Используем Gradle-образ для сборкиARG CI_IMAGE=gradle:8.7-jdk24
-ARG RUNTIME_IMAGE=eclipse-temurin:17-jdk-alpine
+# Используем Gradle-образ для сборкиARG CI_IMAGE=gradle:8.7-jdk21
+ARG RUNTIME_IMAGE=eclipse-temurin:21-jdk-alpine
 
 # Stage 1: сборка
 FROM gradle:8.7-jdk21 AS builder
 ARG SRC_DIR=.
 WORKDIR /app
-COPY $SRC_DIR/build.gradle.kts $SRC_DIR/settings.gradle.kts ./
-COPY $SRC_DIR/hangman/src ./src
+COPY $SRC_DIR/settings.gradle.kts ./
+COPY $SRC_DIR/hangman/build.gradle.kts ./hangman/build.gradle.kts
+COPY $SRC_DIR/hangman/src ./hangman/src/
+WORKDIR /app/hangman
 RUN gradle build --no-daemon
+
+RUN echo "Listing /app/"
+RUN ls -la /app/hangman/build/classes/kotlin/
+RUN ls -la /app/hangman/build/libs/
 
 # Stage 2: запуск
 FROM $RUNTIME_IMAGE AS runner
 USER 2000
-ARG BUILDER_APP_DIR=/app
+ARG BUILDER_APP_DIR=/app/hangman
 ARG APP_HOME=/app
 WORKDIR $APP_HOME
-COPY --from=builder $BUILDER_APP_DIR/hangman/build/libs/*.jar ./app.jar
+
+COPY --from=builder /app/hangman/build/libs/*.jar ./hangman.jar
 ENV LOG_DIR=/var/tmp/app-logs
 RUN mkdir -p "$LOG_DIR"
-ENTRYPOINT ["java", "-jar", "app.jar"]
+
+# Диагностика
+RUN echo "Current structure"
+RUN ls -la
+RUN ls -la ./*.jar
+RUN ls -la ./
+RUN unzip -l hangman.jar | grep -i "MainKt"
+
+# Запуск
+ENTRYPOINT ["java", "-jar", "hangman.jar"]

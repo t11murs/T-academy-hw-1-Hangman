@@ -1,6 +1,14 @@
 #!/bin/sh
+set -e  # Exit on error
 
-# Note: script is expected to be run from root directory during the pipeline
+# Запуск Docker-демона в фоне
+ dockerd > /tmp/docker.log 2>&1 &
+ echo "Sleeping for 5 seconds to let Docker initialize..."
+ sleep 5
+
+# Проверка, что Docker работает
+ echo "Checking Docker status..."
+docker info
 
 echo 'Running acceptance tests...'
 

@@ -19,6 +19,21 @@ application {
     )
 }
 
+tasks.jar {
+    manifest {
+        attributes["Main-Class"] = "academy.MainKt"
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(
+        {
+            configurations.runtimeClasspath
+                .get()
+                .filter { it.name.endsWith("jar") }
+                .map { zipTree(it) }
+        }
+    )
+}
+
 dependencies {
     implementation(kotlin("stdlib"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
@@ -31,11 +46,7 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
-    testLogging{
+    testLogging {
         events("passed", "skipped", "failed")
     }
-}
-
-kotlin {
-    jvmToolchain(24)
 }
