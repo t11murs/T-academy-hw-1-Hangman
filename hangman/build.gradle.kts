@@ -3,12 +3,13 @@ plugins {
     application
 }
 
-group = "academy"
-version = "unspecified"
-
 repositories {
     mavenCentral()
+    google()
 }
+
+group = "academy"
+version = "unspecified"
 
 application {
     mainClass.set("academy.MainKt")
