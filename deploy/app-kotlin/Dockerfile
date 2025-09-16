@@ -1,8 +1,8 @@
 # Используем Gradle-образ для сборкиARG CI_IMAGE=gradle:8.7-jdk21
-ARG RUNTIME_IMAGE=eclipse-temurin:21-jdk-alpine
+ARG RUNTIME_IMAGE=eclipse-temurin:24-jdk-alpine
 
 # Stage 1: сборка
-FROM gradle:8.7-jdk21 AS builder
+FROM gradle:9.0-jdk24 AS builder
 ARG SRC_DIR=.
 WORKDIR /app
 COPY $SRC_DIR/settings.gradle.kts ./

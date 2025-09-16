@@ -17,6 +17,10 @@
 - [.gitlab-ci.yml](../.gitlab-ci.yml) – файл с описанием шагов сборки проекта в среде GitLab
 - [.gitattributes](../.gitattributes), [.gitignore](../.gitignore) – служебные файлы для git, с описанием того, как обрабатывать различные файлы, и какие из них игнорировать
 
+## Рекомендованные версии сборки
+- Gradle: 9.0.0
+- JDK: 24 
+
 ## Начало работы
 
 Для того чтобы собрать проект и проверить, что всё работает корректно, можно запустить из модального окна IDEA команду:
@@ -41,10 +45,16 @@ gradlew.bat build
 
 Для окончания сборки потребуется подождать какое-то время, пока Gradle скачает все необходимые зависимости, скомпилирует проект и прогонит базовый набор тестов.
 
+В текущем примере реализован режим который должен на вход в качестве аргументов получить массив из двух строк. Для запуска с аргументами выполнить команду:
+
+```shell
+./gradlew run --args "string1 string2"
+```
+
 Если вы получили ошибку:
 
 ```shell
-ERROR: Gradle version 8.7 is required. Current version is 7.6.
+ERROR: Gradle version 9.0 is required. Current version is 7.6.
 ```
 
 Значит, версия Gradle не соответствует требуемой. Убедитесь, что вы используете Gradle Wrapper (`./gradlew`), а не локальную установку.
@@ -52,7 +62,7 @@ ERROR: Gradle version 8.7 is required. Current version is 7.6.
 Если вы получили ошибку:
 
 ```shell
-Could not target platform: 'JVM: 21' using toolchain: 'JDK 17'.
+Could not target platform: 'JVM: 24' using toolchain: 'JDK 17'.
 ```
 
 Значит, версия установленного JDK ниже требуемой. Убедитесь, что у вас установлен **JDK 21**.

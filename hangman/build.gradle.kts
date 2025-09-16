@@ -51,3 +51,7 @@ tasks.test {
         events("passed", "skipped", "failed")
     }
 }
+
+kotlin {
+    jvmToolchain(24)
+}

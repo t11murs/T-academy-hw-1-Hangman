@@ -18,13 +18,13 @@ Kotlin Game arg1 arg2
 ### Слово не угадано
 
 ```shell
-Kotlin Game 'волокно' 'толокно'
+./gradlew run --args "волокно толокно"
 # Вывод: '*олокно;NEG'
 ```
 
 ```shell
-Kotlin Game 'волокно' 'барахло'
-# Вывод: '******о;NEG'
+./gradlew run --args "волокно барахло"
+# Вывод: '*оло**о;NEG'
 ```
 ![Слово не угадано](NEG-result.png)
 
