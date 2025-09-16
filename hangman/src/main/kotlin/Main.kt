@@ -2,6 +2,8 @@ package academy
 
 import kotlin.system.exitProcess
 
+const val HIDDEN_SYMBOL = '*'
+
 fun main(args: Array<String>) {
     if (args.size != 2) {
         println("Unknown word")
@@ -18,27 +20,24 @@ fun main(args: Array<String>) {
         exitProcess(0)
     }
 
-    val result = StringBuilder()
-    var matchFound = false
+    val result = CharArray(normalizedTarget.length) { HIDDEN_SYMBOL }
 
-    for (i in normalizedInput.indices) {
-        val inputChar = normalizedInput[i]
-        if (i < normalizedTarget.length && inputChar == normalizedTarget[i]) {
-            result.append(inputChar)
-            matchFound = true
-        } else if (inputChar in normalizedTarget) {
-            result.append('*')
-            matchFound = true
-        } else {
-            result.append('*')
+    for (char in normalizedInput) {
+        if (char in normalizedTarget) {
+            for (i in normalizedTarget.indices) {
+                if(normalizedTarget[i] == char && result[i] == HIDDEN_SYMBOL) {
+                    result.openChar(char = char, index = i)
+                }
+            }
         }
     }
 
-    if (matchFound) {
-        println("${result};NEG")
-    } else {
-        println("Unknown word")
-    }
-
+    val output = String(result)
+    val messageResult = if (output == normalizedTarget) "POS" else "NEG"
+    println("$output;$messageResult")
     exitProcess(0)
+}
+
+private fun CharArray.openChar(char: Char, index: Int) {
+    this[index] = char
 }
