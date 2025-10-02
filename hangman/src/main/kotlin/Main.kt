@@ -1,17 +1,27 @@
 package academy
 
+import academy.client.InteractiveMode
 import kotlin.system.exitProcess
+import academy.dictionary.HIDDEN_SYMBOL
 
-const val HIDDEN_SYMBOL = '*'
 
 fun main(args: Array<String>) {
-    if (args.size != 2) {
-        println("Unknown word")
-        exitProcess(1)
+
+    when (args.size) {
+        0 -> {
+            InteractiveMode().start()
+            return
+        }
+        2 -> {
+            // идём дальше — неинтерактивный режим
+        }
+        else -> {
+            System.err.println("Usage: <target> <guess>  (или без аргументов)")
+            exitProcess(1)
+        }
     }
 
     val (targetWord, userInput) = args
-
     val normalizedTarget = targetWord.trim().lowercase()
     val normalizedInput = userInput.trim().lowercase()
 
@@ -41,3 +51,5 @@ fun main(args: Array<String>) {
 private fun CharArray.openChar(char: Char, index: Int) {
     this[index] = char
 }
+
+
